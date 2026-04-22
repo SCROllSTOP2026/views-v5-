@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SCROll STOP View Updater</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="brand-header">
+        <div class="brand-lockup">
+          <img src="../assets/icon128.png" alt="SCROll STOP logo" class="brand-logo" />
+          <div>
+            <p class="eyebrow">SCROll STOP</p>
+            <h1>Campaign View Updater</h1>
+            <p class="brand-copy">Pull the latest public views from live assets and push them straight into monday.com.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="card accent-card">
+        <label class="label" for="shareableUrl">Shareable board URL</label>
+        <input id="shareableUrl" class="input" type="url" placeholder="https://youraccount.monday.com/boards/..." />
+        <button id="runButton" class="button primary">Update Views</button>
+      </section>
+
+      <details class="card settings" id="settingsPanel">
+        <summary>Settings</summary>
+        <div class="settings-body">
+          <label class="label" for="apiKey">monday.com API key</label>
+          <input id="apiKey" class="input" type="password" placeholder="Enter your API key" autocomplete="off" />
+
+          <div class="grid-two">
+            <div>
+              <label class="label" for="liveUrlColumnTitle">Live URL column title</label>
+              <input id="liveUrlColumnTitle" class="input" type="text" placeholder="Content Link" />
+            </div>
+            <div>
+              <label class="label" for="viewsColumnTitle">Date column suffix</label>
+              <input id="viewsColumnTitle" class="input" type="text" placeholder="Views" />
+            </div>
+          </div>
+
+          <label class="label" for="boardIdOverride">Board ID override</label>
+          <input id="boardIdOverride" class="input" type="text" placeholder="Only needed if the shareable URL cannot be resolved" />
+
+          <button id="saveSettingsButton" class="button secondary">Save Settings</button>
+          <p id="settingsState" class="muted"></p>
+        </div>
+      </details>
+
+      <section class="card">
+        <div class="status-row">
+          <span class="label inline">API key status</span>
+          <span id="apiKeyState" class="badge">Checking…</span>
+        </div>
+        <div id="resultSummary" class="summary empty">No run yet.</div>
+        <p class="muted">Each run creates or reuses a dated views column, for example 22-04-2026 Views.</p>
+        <div id="resultDetails" class="details"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
